@@ -3,6 +3,8 @@ package main
 import (
 	"context"
 	"fmt"
+
+	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
 // App struct
@@ -19,6 +21,9 @@ func NewApp() *App {
 func (a *App) startup(ctx context.Context) {
 	// Perform your setup here
 	a.ctx = ctx
+	runtime.EventsOn(ctx, "test-event", func(optionalData ...interface{}) {
+		fmt.Println("数据接收：", optionalData[0].(string))
+	})
 }
 
 // domReady is called after front-end resources have been loaded
